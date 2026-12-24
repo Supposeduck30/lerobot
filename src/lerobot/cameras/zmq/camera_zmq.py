@@ -211,6 +211,10 @@ class ZMQCamera(Camera):
         if frame is None:
             raise RuntimeError(f"{self} failed to decode image")
 
+        # ImageServer hands RGB arrays straight to cv2.imencode, so frames decode in RGB order.
+        if self.color_mode == ColorMode.BGR:
+            frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
+
         return frame
 
     @check_if_not_connected
